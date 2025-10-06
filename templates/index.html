@@ -1,0 +1,189 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ZKTeco Panel</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css" />
+    <style>
+      table { width: 100%; }
+      .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+      @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body>
+    <main class="container">
+      <h2>ZKTeco Cihaz Paneli</h2>
+      <form method="get">
+        <div class="grid">
+          <label>
+            IP Adresi
+            <input type="text" name="host" value="{{ host }}" />
+          </label>
+          <label>
+            Port
+            <input type="number" name="port" value="{{ port }}" />
+          </label>
+        </div>
+        <label>
+          <input type="checkbox" name="sync_time" value="1" />
+          Cihaz saatini şimdi senkronize et
+        </label>
+        <button type="submit">Yenile</button>
+      </form>
+
+      <details>
+        <summary>Ayarlar</summary>
+        <article>
+          <p><strong>Dikkat:</strong> Yoklama kayıtlarını silmek geri alınamaz.</p>
+          <button id="btnClear" class="contrast">Yoklama Kayıtlarını Sil</button>
+          <small id="clearMsg"></small>
+        </article>
+      </details>
+
+      {% if error_message %}
+        <article class="contrast">
+          <strong>Hata:</strong> {{ error_message }}
+        </article>
+      {% endif %}
+
+      <h3>Kullanıcılar</h3>
+      <table role="grid">
+        <thead>
+          <tr>
+            <th>User ID</th>
+            <th>İsim</th>
+            <th>Yetki</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for u in data.users %}
+            <tr>
+              <td>{{ u.user_id }}</td>
+              <td>{{ u.name }}</td>
+              <td>{{ u.privilege }}</td>
+            </tr>
+          {% else %}
+            <tr><td colspan="3">Kayıt yok</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+
+      <h3>Yoklama Kayıtları</h3>
+      <table role="grid" id="attTable">
+        <thead>
+          <tr>
+            <th>User ID</th>
+            <th>Zaman</th>
+            <th>Durum</th>
+          </tr>
+        </thead>
+        <tbody id="attBody">
+          {% for a in data.attendances %}
+            <tr>
+              <td>{{ a.user_id }}</td>
+              <td>{{ a.timestamp }}</td>
+              <td>{{ a.status }}</td>
+            </tr>
+          {% else %}
+            <tr><td colspan="3">Kayıt yok</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </main>
+
+    <dialog id="notifyDialog">
+      <article>
+        <header>
+          <strong>Yeni Yoklama</strong>
+        </header>
+        <p id="notifyContent">-</p>
+        <footer>
+          <button id="closeDialog" class="secondary">Kapat</button>
+        </footer>
+      </article>
+    </dialog>
+
+    <script>
+      (function () {
+        const host = new URLSearchParams(window.location.search).get('host') || '{{ host }}';
+        const port = new URLSearchParams(window.location.search).get('port') || '{{ port }}';
+        const url = `/events?host=${encodeURIComponent(host)}&port=${encodeURIComponent(port)}`;
+        const clearUrl = `/clear?host=${encodeURIComponent(host)}&port=${encodeURIComponent(port)}`;
+        const dialog = document.getElementById('notifyDialog');
+        const content = document.getElementById('notifyContent');
+        const closeBtn = document.getElementById('closeDialog');
+        const attBody = document.getElementById('attBody');
+
+        function show(item) {
+          content.textContent = `User: ${item.user_id}  |  Zaman: ${item.timestamp}  |  Durum: ${item.status}`;
+          if (typeof dialog.showModal === 'function') {
+            dialog.showModal();
+          } else {
+            dialog.setAttribute('open', 'open');
+          }
+        }
+
+        function appendRow(item) {
+          if (!attBody) return;
+          const tr = document.createElement('tr');
+          const tdUser = document.createElement('td');
+          const tdTime = document.createElement('td');
+          const tdStatus = document.createElement('td');
+          tdUser.textContent = item.user_id ?? '';
+          tdTime.textContent = item.timestamp ?? '';
+          tdStatus.textContent = item.status ?? '';
+          tr.appendChild(tdUser);
+          tr.appendChild(tdTime);
+          tr.appendChild(tdStatus);
+          attBody.insertBefore(tr, attBody.firstChild);
+        }
+
+        closeBtn.addEventListener('click', () => {
+          dialog.close();
+        });
+
+        const btnClear = document.getElementById('btnClear');
+        const clearMsg = document.getElementById('clearMsg');
+        btnClear?.addEventListener('click', async () => {
+          if (!confirm('Tüm yoklama kayıtları silinsin mi?')) return;
+          clearMsg.textContent = 'Siliniyor...';
+          try {
+            const res = await fetch(clearUrl, { method: 'POST' });
+            const data = await res.json();
+            if (data.ok) {
+              clearMsg.textContent = 'Yoklama kayıtları silindi.';
+              // Tabloyu temizle
+              const body = document.getElementById('attBody');
+              if (body) body.innerHTML = '';
+            } else {
+              clearMsg.textContent = `Hata: ${data.error || 'işlem başarısız'}`;
+            }
+          } catch (e) {
+            clearMsg.textContent = 'İstek hatası';
+          }
+        });
+
+        try {
+          const es = new EventSource(url);
+          es.onmessage = (ev) => {
+            try {
+              const item = JSON.parse(ev.data);
+              show(item);
+              appendRow(item);
+            } catch (e) {
+              console.warn('Invalid event data', e);
+            }
+          };
+          es.onerror = (e) => {
+            console.warn('SSE error', e);
+          };
+        } catch (e) {
+          console.warn('EventSource not available', e);
+        }
+      })();
+    </script>
+  </body>
+  </html>
+
+
