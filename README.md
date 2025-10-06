@@ -2,11 +2,14 @@
 
 Modern ve kullanıcı dostu ZKTeco parmak izi cihazları için geliştirilmiş personel takip ve maaş hesaplama sistemi.
 
-![Python](https://img.shields.io/badge/Python-3.13-blue)
-![React](https://img.shields.io/badge/React-18-61dafb)
-![Flask](https://img.shields.io/badge/Flask-3.0-black)
-![TailwindCSS](https://img.shields.io/badge/TailwindCSS-3.0-38bdf8)
-![License](https://img.shields.io/badge/License-MIT-green)
+[![GitHub](https://img.shields.io/badge/GitHub-Burgerschonco-181717?logo=github)](https://github.com/Burgerschonco/ZKTecoPersonnelTrackingSystem)
+[![Stars](https://img.shields.io/github/stars/Burgerschonco/ZKTecoPersonnelTrackingSystem?style=social)](https://github.com/Burgerschonco/ZKTecoPersonnelTrackingSystem/stargazers)
+[![License](https://img.shields.io/badge/License-MIT-green.svg)](https://github.com/Burgerschonco/ZKTecoPersonnelTrackingSystem/blob/main/LICENSE)
+[![Python](https://img.shields.io/badge/Python-3.13+-blue.svg?logo=python&logoColor=white)](https://www.python.org/)
+[![React](https://img.shields.io/badge/React-18-61dafb.svg?logo=react&logoColor=white)](https://react.dev/)
+[![Flask](https://img.shields.io/badge/Flask-3.0-black.svg?logo=flask&logoColor=white)](https://flask.palletsprojects.com/)
+[![TailwindCSS](https://img.shields.io/badge/TailwindCSS-3.0-38bdf8.svg?logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
+[![Made with Love](https://img.shields.io/badge/Made%20with-❤️-red.svg)](https://github.com/Burgerschonco/ZKTecoPersonnelTrackingSystem)
 
 ## ✨ Özellikler
 
@@ -46,8 +49,8 @@ Modern ve kullanıcı dostu ZKTeco parmak izi cihazları için geliştirilmiş p
 
 1. **Repoyu klonlayın**
 ```bash
-git clone https://github.com/yourusername/parmakkado.git
-cd parmakkado
+git clone https://github.com/Burgerschonco/ZKTecoPersonnelTrackingSystem.git
+cd ZKTecoPersonnelTrackingSystem
 ```
 
 2. **Python sanal ortamı oluşturun**
@@ -249,11 +252,13 @@ npm run dev -- --port 3000
 
 ## 🤝 Katkıda Bulunma
 
+Katkılarınızı bekliyoruz! 🙌
+
 1. Bu repoyu fork edin
 2. Feature branch oluşturun (`git checkout -b feature/amazing-feature`)
 3. Değişikliklerinizi commit edin (`git commit -m 'Add amazing feature'`)
 4. Branch'inizi push edin (`git push origin feature/amazing-feature`)
-5. Pull Request oluşturun
+5. [Pull Request](https://github.com/Burgerschonco/ZKTecoPersonnelTrackingSystem/pulls) oluşturun
 
 ## 📝 Lisans
 
@@ -261,9 +266,9 @@ Bu proje MIT lisansı altında lisanslanmıştır. Detaylar için [LICENSE](LICE
 
 ## 👨‍💻 Geliştirici
 
-**Your Name**
-- GitHub: [@yourusername](https://github.com/yourusername)
-- Email: your.email@example.com
+**Burgerschonco**
+- GitHub: [@Burgerschonco](https://github.com/Burgerschonco)
+- Repo: [ZKTecoPersonnelTrackingSystem](https://github.com/Burgerschonco/ZKTecoPersonnelTrackingSystem)
 
 ## 🙏 Teşekkürler
 
@@ -275,9 +280,9 @@ Bu proje MIT lisansı altında lisanslanmıştır. Detaylar için [LICENSE](LICE
 ## 📞 Destek
 
 Sorunuz veya sorununuz mu var?
-- 🐛 [Issue açın](https://github.com/yourusername/parmakkado/issues)
-- 📧 Email gönderin: your.email@example.com
-- 💬 Tartışma başlatın: [Discussions](https://github.com/yourusername/parmakkado/discussions)
+- 🐛 [Issue açın](https://github.com/Burgerschonco/ZKTecoPersonnelTrackingSystem/issues)
+- ⭐ [Star verin](https://github.com/Burgerschonco/ZKTecoPersonnelTrackingSystem)
+- 🔀 [Fork edin](https://github.com/Burgerschonco/ZKTecoPersonnelTrackingSystem/fork)
 
 ---
 
